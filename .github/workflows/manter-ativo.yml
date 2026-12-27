@@ -1,0 +1,30 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # todo dia, 08:17 no horário de Brasília
+  workflow_dispatch: # permite rodar na mão pela aba Actions
+
+permissions:
+  contents: read
+  actions: write # para renovar o próprio agendamento
+
+jobs:
+  movimentar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Abrir o site e consultar o banco
+        env:
+          SITE_URL: https://lucassouto2708-ship-it.github.io/wp-termo-atendimento
+        run: bash scripts/manter-ativo.sh
+
+      # Em repositório público, o GitHub desliga agendamentos após 60 dias sem
+      # alteração no código. Reativar o próprio fluxo evita isso.
+      - name: Renovar o agendamento
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/manter-ativo.yml/enable"

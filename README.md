@@ -30,6 +30,8 @@ js/config.js               endereço e chave pública do Supabase  <- preencher
 js/comum.js                funções compartilhadas
 js/app.js                  lógica do sistema
 js/assinar.js              lógica da assinatura
+scripts/manter-ativo.sh    visita diária que mantém o Supabase ativo
+.github/workflows/manter-ativo.yml   agendamento da visita diária
 supabase/schema.sql        tabelas e regras de segurança do banco (instalação nova: rode só este)
 supabase/migracao-*.sql    atualizações para bancos já instalados (rode na ordem, uma vez cada)
 supabase/functions/criar-servidor/index.ts   função de cadastro de servidores
@@ -113,6 +115,6 @@ Só o administrador cadastra pessoas.
 - A assinatura é **eletrônica simples** (desenho na tela + nome + data/hora + IP). **Não** é assinatura digital ICP-Brasil.
 - O envio pelo WhatsApp abre a conversa com o link pronto; não é envio automático.
 - Os dados ficam no Supabase e **não somem** quando o site é atualizado.
-- No plano gratuito, o Supabase **pausa** o projeto após cerca de 1 semana sem nenhum acesso. Basta entrar no painel do Supabase e clicar em **Restore** (os dados não se perdem). Com uso diário, isso não acontece.
+- No plano gratuito, o Supabase **pausa** o projeto após cerca de 1 semana sem nenhum acesso. Basta entrar no painel do Supabase e clicar em **Restore** (os dados não se perdem). Para evitar isso, o fluxo **Manter Supabase ativo** (aba **Actions** do GitHub) roda uma vez por dia, abre o site e faz consultas ao banco, sem alterar dados. Se ele falhar, o GitHub avisa por e-mail.
 - Para backup, use no Supabase: **Database** > **Backups** (planos pagos) ou exporte as tabelas periodicamente em **Table Editor** > **Export to CSV**.
 - Para trocar a senha de um servidor: Supabase > **Authentication** > **Users** > (usuário) > **Send password recovery** ou redefinir a senha.
